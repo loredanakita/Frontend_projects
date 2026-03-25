@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мои задачи</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1 class="title">Мои задачи</h1>
+        <p class="subtitle">Приоритет, направление и дедлайн — всё сохраняется в браузере</p>
+      </header>
+
+      <form class="add-form" id="add-form" autocomplete="off">
+        <div class="add-form-top">
+          <label class="sr-only" for="task-input">Новая задача</label>
+          <input
+            id="task-input"
+            class="task-input"
+            type="text"
+            name="task"
+            placeholder="Что нужно сделать?"
+            maxlength="200"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Добавить</button>
+        </div>
+        <div class="add-form-fields">
+          <div class="field">
+            <label class="field-label" for="priority-input">Приоритет</label>
+            <select id="priority-input" class="field-control" name="priority">
+              <option value="high">Высокий</option>
+              <option value="medium" selected>Средний</option>
+              <option value="low">Низкий</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="category-input">Направление</label>
+            <select id="category-input" class="field-control" name="category">
+              <option value="study">Учёба</option>
+              <option value="work">Работа</option>
+              <option value="health">Здоровье</option>
+              <option value="hobby">Хобби</option>
+              <option value="home">Домашние дела</option>
+              <option value="personal">Личное</option>
+              <option value="finance">Финансы</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+          <div class="field field-deadline">
+            <label class="field-label" for="deadline-input">Дедлайн</label>
+            <input id="deadline-input" class="field-control" type="date" name="deadline" />
+          </div>
+        </div>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Фильтр по статусу">
+          <button type="button" class="filter-btn is-active" data-filter="all">Все</button>
+          <button type="button" class="filter-btn" data-filter="active">Активные</button>
+          <button type="button" class="filter-btn" data-filter="completed">Готовые</button>
+        </div>
+        <button type="button" class="btn btn-ghost" id="clear-completed" hidden>
+          Удалить готовые
+        </button>
+      </div>
+
+      <div class="category-bar">
+        <label class="category-bar-label" for="category-filter">Направление</label>
+        <select id="category-filter" class="field-control field-control-inline" aria-label="Фильтр по направлению">
+          <option value="all">Все направления</option>
+          <option value="study">Учёба</option>
+          <option value="work">Работа</option>
+          <option value="health">Здоровье</option>
+          <option value="hobby">Хобби</option>
+          <option value="home">Домашние дела</option>
+          <option value="personal">Личное</option>
+          <option value="finance">Финансы</option>
+          <option value="other">Другое</option>
+        </select>
+      </div>
+
+      <p class="counter" id="counter" aria-live="polite"></p>
+
+      <ul class="task-list" id="task-list"></ul>
+
+      <p class="empty" id="empty-state">Пока ничего нет — добавь первую задачу выше</p>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
